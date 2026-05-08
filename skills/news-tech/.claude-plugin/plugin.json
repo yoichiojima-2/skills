@@ -1,8 +1,0 @@
-{
-  "name": "news-tech",
-  "description": "Curate a Markdown digest of recent software-engineering developments in the LLM era — model releases, research, developer tooling, and practical engineering",
-  "version": "1.0.0",
-  "author": {
-    "name": "yoichiojima-2"
-  }
-}

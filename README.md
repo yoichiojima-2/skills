@@ -8,10 +8,10 @@ The skills here are designed to be **harness-agnostic** and **caller-agnostic**:
 
 | Skill | Purpose |
 |---|---|
-| [`consulting`](skills/consulting/) | 50+ consulting frameworks (MECE, Pyramid Principle, Porter's Five Forces, BCG Matrix, Business Model Canvas, RACI, OKRs, Lean / Six Sigma, NPV/IRR, and many more) for structured problem-solving and strategic analysis. |
-| [`news-tech`](skills/news-tech/) | Curated Markdown digest of recent software-engineering news in the LLM era — model releases, research, developer tooling, practical engineering. |
-| [`news-global`](skills/news-global/) | Curated Markdown digest of recent world news (politics, economy, society, academia/science) with explicit cross-perspective sourcing. |
-| [`news-japan`](skills/news-japan/) | Curated Markdown digest of recent Japan-domestic news, summarized in English from Japanese-language sources. |
+| [`consulting`](skills/consulting/) | 50+ consulting frameworks (MECE, Pyramid Principle, Porter's Five Forces, BCG Matrix, Business Model Canvas, RACI, OKRs, Lean / Six Sigma, NPV/IRR, and many more) for structured problem-solving and strategic analysis. SKILL.md routes per-problem into per-category reference files. |
+| [`news`](skills/news/) | Curated Markdown news digest for a specified domain — `tech` (software engineering / LLMs), `global` (world politics, economy, society, academia/science with cross-perspective sourcing), or `japan` (Japan-domestic stories summarized in English from Japanese-language sources). Shared format/quality/dedup rules with per-domain reference files for sources and editorial focus. |
+
+Both skills follow the same shape: one entry-point `SKILL.md` with shared rules and a routing block, plus per-topic reference files in the same directory.
 
 ## Repository layout
 
@@ -27,12 +27,14 @@ skills/
 │   ├── finance.md
 │   ├── operations.md
 │   └── templates/
-├── news-tech/SKILL.md
-├── news-global/SKILL.md
-└── news-japan/SKILL.md
+└── news/
+    ├── SKILL.md
+    ├── tech.md
+    ├── global.md
+    └── japan.md
 ```
 
-Each skill is a self-contained directory with a `SKILL.md` and (optionally) supporting reference files one level deep.
+Each skill is a self-contained directory with a `SKILL.md` and supporting reference files one level deep.
 
 ## Using these skills
 
@@ -40,26 +42,22 @@ The skills are plain `SKILL.md` files. How you load them depends on the runtime:
 
 ### Claude Code (recommended — plugin marketplace)
 
-This repo is a Claude Code plugin marketplace. Install any combination of the four plugins:
+This repo is a Claude Code plugin marketplace. Install either or both plugins:
 
 ```text
 /plugin marketplace add yoichiojima-2/skills
 /plugin install consulting@skills
-/plugin install news-tech@skills
-/plugin install news-global@skills
-/plugin install news-japan@skills
+/plugin install news@skills
 ```
 
-Then ask Claude something the skill's `description` matches (e.g., "give me a tech-news digest", "run a SWOT analysis on this") and the skill activates automatically.
+Then ask Claude something the skill's `description` matches (e.g., "give me a tech-news digest", "run a SWOT analysis on this", "summarize today's Japan news") and the skill activates automatically.
 
 Alternatively, symlink individual skill directories into `~/.claude/skills/` to install at personal scope without going through the marketplace:
 
 ```bash
 mkdir -p ~/.claude/skills
-ln -s "$(pwd)/skills/news-tech"     ~/.claude/skills/news-tech
-ln -s "$(pwd)/skills/news-global"   ~/.claude/skills/news-global
-ln -s "$(pwd)/skills/news-japan"    ~/.claude/skills/news-japan
-ln -s "$(pwd)/skills/consulting"    ~/.claude/skills/consulting
+ln -s "$(pwd)/skills/news"        ~/.claude/skills/news
+ln -s "$(pwd)/skills/consulting"  ~/.claude/skills/consulting
 ```
 
 ### OpenClaw
@@ -80,15 +78,17 @@ Any runtime that loads `SKILL.md` files from a directory tree should work — th
 
 Skills are just Markdown. You can paste a `SKILL.md` directly into a chat as system instructions, or include the file contents in a prompt template, and the skill's discipline will still apply.
 
-## Calling the news skills
+## Calling the news skill
 
-The news skills expect the wrapper to provide the period of interest (e.g., "since 2026-05-08 07:00") and, optionally, a list of recently-covered headlines or URLs to dedup against. The skill produces a Markdown digest as output. The wrapper is responsible for:
+The `news` skill expects the wrapper to specify a **domain** (`tech`, `global`, or `japan`), a **period of interest** (e.g., "since 2026-05-08 07:00"), and, optionally, a list of recently-covered headlines or URLs to dedup against. The skill produces a Markdown digest as output. The wrapper is responsible for:
 
 - Scheduling (cron, Routines, OpenClaw schedules, a manual trigger — anything).
 - Persisting prior-digest history if dedup matters across runs (read it, inject it into the prompt, save the new headlines after delivery).
 - Delivering the output (Discord, Slack, email, a static site, stdout — whatever).
 
-A minimal scheduler invocation is just: "Run `news-tech` for the last 12 hours. Here are the headlines we already covered: [...]. Produce a Markdown digest." The skill takes it from there.
+A minimal scheduler invocation is just: "Run the `news` skill with domain `tech` for the last 12 hours. Here are the headlines we already covered: [...]. Produce a Markdown digest." The skill reads the matching domain reference file and takes it from there.
+
+Three independent runs (one per domain) — typically scheduled separately so they go to different output channels — give you the same coverage as the previous three-skill split.
 
 ## Conventions and contribution rules
 

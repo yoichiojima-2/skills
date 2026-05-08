@@ -11,21 +11,9 @@
       "version": "1.0.0"
     },
     {
-      "name": "news-tech",
-      "source": "./skills/news-tech",
-      "description": "Curate a Markdown digest of recent software-engineering developments in the LLM era — model releases, research, developer tooling, and practical engineering",
-      "version": "1.0.0"
-    },
-    {
-      "name": "news-global",
-      "source": "./skills/news-global",
-      "description": "Curate a Markdown digest of recent world news with explicit cross-perspective sourcing across politics, economy, society, and academia/science",
-      "version": "1.0.0"
-    },
-    {
-      "name": "news-japan",
-      "source": "./skills/news-japan",
-      "description": "Curate a Markdown digest of recent Japan-domestic news, summarized in English from Japanese-language sources",
+      "name": "news",
+      "source": "./skills/news",
+      "description": "Curate a Markdown news digest for a specified domain — tech, global, or Japan-domestic. Shared format/quality/dedup rules with per-domain reference files for sources and editorial focus.",
       "version": "1.0.0"
     }
   ]

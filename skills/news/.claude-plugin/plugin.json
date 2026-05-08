@@ -1,0 +1,8 @@
+{
+  "name": "news",
+  "description": "Curate a Markdown news digest for a specified domain — tech (software engineering / LLMs), global (world politics, economy, society, academia/science), or Japan (Japan-domestic, summarized in English from Japanese-language sources)",
+  "version": "1.0.0",
+  "author": {
+    "name": "yoichiojima-2"
+  }
+}
