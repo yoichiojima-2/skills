@@ -104,7 +104,3 @@ Pull requests adding new skills, frameworks, or sources are welcome. Please read
 ## License
 
 [MIT](LICENSE).
-
-## Suggested GitHub topics
-
-`claude-skills`, `agent-skills`, `openclaw-skills`, `news-aggregation`, `consulting-frameworks`

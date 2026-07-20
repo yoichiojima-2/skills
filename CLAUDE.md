@@ -6,10 +6,10 @@ The repo is intended to be **harness-agnostic**: skills must be usable from Clau
 
 ## Skill domains in this repo
 
-- **News aggregation** (`skills/news-*`): curated Markdown news digests across tech, world, and Japan-domestic stories.
-- **Consulting frameworks** (`skills/consulting-*`): popular analysis frameworks (MECE, SWOT, 3C, Porter's Five Forces, etc.) — imported from a separate repo.
+- **News aggregation** (`skills/news/`): one skill producing curated Markdown news digests, with per-domain reference files for tech, world, and Japan-domestic stories.
+- **Consulting frameworks** (`skills/consulting/`): popular analysis frameworks (MECE, SWOT, 3C, Porter's Five Forces, etc.) with per-category reference files.
 
-More domains may be added over time. Group-by-prefix in the directory name; do not nest skills inside subdirectories under `skills/` — the spec assumes a flat layout.
+More domains may be added over time. If a domain ever needs multiple skills, group them by prefix in the directory name; do not nest skills inside subdirectories under `skills/` — the spec assumes a flat layout.
 
 ## Hard rules for every skill
 
